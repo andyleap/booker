@@ -1,0 +1,11 @@
+/tmp/
+/cache/
+/data/
+*.db
+*.db-wal
+*.db-shm
+.env
+.env.local
+booker
+booker.exe
+/dist/

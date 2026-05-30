@@ -1,0 +1,14 @@
+{{template "page_header" .}}
+<article class="book-overview">
+  {{if .CoverURL}}<img class="cover" src="{{.CoverURL}}" alt="cover">{{end}}
+  <h1>{{.Manifest.Title}}</h1>
+  {{if .Manifest.Author}}<p class="author">by {{.Manifest.Author}}</p>{{end}}
+  {{if .Manifest.Description}}<p class="description">{{.Manifest.Description}}</p>{{end}}
+  <h2>Contents</h2>
+  <ol class="toc">
+  {{range .Manifest.Chapters}}
+    <li><a href="/b/{{$.Book.Slug}}/{{.ID}}">{{.Title}}</a></li>
+  {{end}}
+  </ol>
+</article>
+{{template "page_footer" .}}

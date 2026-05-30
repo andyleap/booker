@@ -1,0 +1,32 @@
+{{define "page_header"}}<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{.Title}}</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="/">books</a>
+<nav>
+{{if .Viewer.IsAuthed}}
+  <span class="user">{{.Viewer.User.Username}}</span>
+  {{if .Viewer.IsAdmin}}<a href="/admin">admin</a>{{end}}
+  <form method="post" action="/auth/logout" class="inline">
+    <input type="hidden" name="_csrf" value="{{.CSRFValue}}">
+    <button type="submit" class="linkish">log out</button>
+  </form>
+{{else}}
+  <a href="/login">log in</a>
+{{end}}
+</nav>
+</header>
+<main>
+{{end}}
+
+{{define "page_footer"}}
+</main>
+<script src="/static/site.js"></script>
+</body></html>
+{{end}}

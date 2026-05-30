@@ -1,0 +1,34 @@
+{{template "page_header" .}}
+<h1>Books</h1>
+<p><a href="/admin/books/new">+ New book</a> · <a href="/admin">← admin</a></p>
+{{if .Books}}
+<table>
+  <thead><tr><th>Slug</th><th>Title</th><th>Visibility</th><th>S3 prefix</th><th>Manifest ETag</th><th>Actions</th></tr></thead>
+  <tbody>
+  {{range .Books}}
+    <tr>
+      <td><a href="/admin/books/{{.Slug}}">{{.Slug}}</a></td>
+      <td>{{.Title}}</td>
+      <td>{{.Visibility}}</td>
+      <td><code>{{.S3Prefix}}</code></td>
+      <td><code class="etag">{{.ManifestETag}}</code></td>
+      <td>
+        <form method="post" action="/admin/books/{{.Slug}}/bust-cache" class="inline">
+          <input type="hidden" name="_csrf" value="{{$.CSRFValue}}">
+          <button type="submit">Bust cache</button>
+        </form>
+        <a href="/admin/books/{{.Slug}}/tokens">tokens</a>
+        <a href="/admin/books/{{.Slug}}/grants">grants</a>
+        <form method="post" action="/admin/books/{{.Slug}}/delete" class="inline" data-confirm="Delete {{.Slug}}?">
+          <input type="hidden" name="_csrf" value="{{$.CSRFValue}}">
+          <button type="submit" class="danger">delete</button>
+        </form>
+      </td>
+    </tr>
+  {{end}}
+  </tbody>
+</table>
+{{else}}
+<p>No books yet.</p>
+{{end}}
+{{template "page_footer" .}}

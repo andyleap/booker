@@ -1,0 +1,85 @@
+version: 2
+
+project_name: booker
+
+builds:
+  - id: booker
+    main: ./cmd/booker
+    binary: booker
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - linux
+    goarch:
+      - amd64
+      - arm64
+    flags:
+      - -trimpath
+    ldflags:
+      - -s -w
+      - -X main.version={{ .Version }}
+      - -X main.commit={{ .FullCommit }}
+      - -X main.date={{ .Date }}
+
+archives:
+  - id: bin
+    formats: [binary]
+    name_template: "booker-{{ .Version }}-{{ .Os }}-{{ .Arch }}"
+
+checksum:
+  name_template: "checksums.txt"
+
+dockers:
+  - id: amd64
+    use: buildx
+    goos: linux
+    goarch: amd64
+    image_templates:
+      - "ghcr.io/andyleap/booker:{{ .Version }}-amd64"
+    dockerfile: Dockerfile.goreleaser
+    build_flag_templates:
+      - "--platform=linux/amd64"
+      - "--label=org.opencontainers.image.source=https://github.com/{{ .Env.GITHUB_REPOSITORY }}"
+      - "--label=org.opencontainers.image.version={{ .Version }}"
+      - "--label=org.opencontainers.image.revision={{ .FullCommit }}"
+      - "--label=org.opencontainers.image.created={{ .Date }}"
+  - id: arm64
+    use: buildx
+    goos: linux
+    goarch: arm64
+    image_templates:
+      - "ghcr.io/andyleap/booker:{{ .Version }}-arm64"
+    dockerfile: Dockerfile.goreleaser
+    build_flag_templates:
+      - "--platform=linux/arm64"
+      - "--label=org.opencontainers.image.source=https://github.com/{{ .Env.GITHUB_REPOSITORY }}"
+      - "--label=org.opencontainers.image.version={{ .Version }}"
+      - "--label=org.opencontainers.image.revision={{ .FullCommit }}"
+      - "--label=org.opencontainers.image.created={{ .Date }}"
+
+docker_manifests:
+  - name_template: "ghcr.io/andyleap/booker:{{ .Version }}"
+    image_templates:
+      - "ghcr.io/andyleap/booker:{{ .Version }}-amd64"
+      - "ghcr.io/andyleap/booker:{{ .Version }}-arm64"
+  - name_template: "ghcr.io/andyleap/booker:{{ .Major }}.{{ .Minor }}"
+    image_templates:
+      - "ghcr.io/andyleap/booker:{{ .Version }}-amd64"
+      - "ghcr.io/andyleap/booker:{{ .Version }}-arm64"
+    skip_push: "{{ .Prerelease }}"
+  - name_template: "ghcr.io/andyleap/booker:latest"
+    image_templates:
+      - "ghcr.io/andyleap/booker:{{ .Version }}-amd64"
+      - "ghcr.io/andyleap/booker:{{ .Version }}-arm64"
+    skip_push: "{{ .Prerelease }}"
+
+release:
+  github:
+    owner: andyleap
+    name: booker
+  prerelease: auto
+  draft: false
+  mode: keep-existing      # leave the GitHub-authored release body alone
+
+changelog:
+  disable: true            # GitHub auto-generates the changelog

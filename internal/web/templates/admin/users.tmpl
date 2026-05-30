@@ -1,0 +1,20 @@
+{{template "page_header" .}}
+<h1>Users</h1>
+<p><a href="/admin">← admin</a></p>
+{{if .Users}}
+<table>
+  <thead><tr><th>Username</th><th>Display name</th><th>Admin?</th><th>Created</th><th>Last seen</th></tr></thead>
+  <tbody>
+  {{range .Users}}
+    <tr>
+      <td>{{.Username}}</td>
+      <td>{{.DisplayName}}</td>
+      <td>{{if .IsAdmin}}yes{{end}}</td>
+      <td>{{.CreatedAt.Format "2006-01-02"}}</td>
+      <td>{{if .LastSeenAt.IsZero}}never{{else}}{{.LastSeenAt.Format "2006-01-02 15:04"}}{{end}}</td>
+    </tr>
+  {{end}}
+  </tbody>
+</table>
+{{else}}<p>No users yet.</p>{{end}}
+{{template "page_footer" .}}

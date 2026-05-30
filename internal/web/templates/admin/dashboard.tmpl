@@ -1,0 +1,23 @@
+{{template "page_header" .}}
+<h1>Admin</h1>
+<nav class="admin-nav">
+  <a href="/admin/books">Books</a> ·
+  <a href="/admin/users">Users</a> ·
+  <a href="/admin/render-errors">Render errors</a>
+</nav>
+<section>
+  <p><strong>{{.BookCount}}</strong> book(s) registered.</p>
+</section>
+<section>
+  <h2>Recent render errors</h2>
+  {{if .RecentErrors}}
+    <ul>
+    {{range .RecentErrors}}
+      <li><code>{{.BookSlug}}/{{.ChapterID}}</code>: {{.Message}} <small>({{unixTime .OccurredAt.Unix}})</small></li>
+    {{end}}
+    </ul>
+  {{else}}
+    <p>None.</p>
+  {{end}}
+</section>
+{{template "page_footer" .}}

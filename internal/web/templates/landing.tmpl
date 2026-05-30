@@ -1,0 +1,18 @@
+{{template "page_header" .}}
+<h1>Books</h1>
+{{if .Books}}
+<ul class="book-list">
+{{range .Books}}
+  <li>
+    <a href="/b/{{.Slug}}">
+      <strong>{{.Title}}</strong>
+      {{if .Author}}<span class="author">by {{.Author}}</span>{{end}}
+    </a>
+    {{if .Description}}<p>{{.Description}}</p>{{end}}
+  </li>
+{{end}}
+</ul>
+{{else}}
+<p>No books available yet.</p>
+{{end}}
+{{template "page_footer" .}}

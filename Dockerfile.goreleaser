@@ -1,0 +1,8 @@
+# Release-time Dockerfile used by GoReleaser.
+# GoReleaser drops the pre-built `booker` binary into the build context;
+# this image just packages it on top of the distroless base.
+FROM gcr.io/distroless/static-debian12:nonroot
+COPY booker /booker
+EXPOSE 8080
+USER nonroot:nonroot
+ENTRYPOINT ["/booker"]

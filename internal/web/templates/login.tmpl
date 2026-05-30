@@ -1,0 +1,7 @@
+{{template "page_header" .}}
+<div class="auth-card">
+  <h1>Log in</h1>
+  <p>Sign in via your identity provider.</p>
+  <a class="primary-button" href="/auth/oidc/login{{if .Next}}?next={{.Next}}{{end}}">Sign in</a>
+</div>
+{{template "page_footer" .}}

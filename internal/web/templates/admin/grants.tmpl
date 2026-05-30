@@ -1,0 +1,23 @@
+{{template "page_header" .}}
+<h1>Grants · {{.Book.Slug}}</h1>
+<p><a href="/admin/books">← all books</a></p>
+{{if .Error}}<p class="error">{{.Error}}</p>{{end}}
+<form method="post" action="/admin/books/{{.Book.Slug}}/grants">
+  <input type="hidden" name="_csrf" value="{{.CSRFValue}}">
+  <label>Username to grant<br><input name="username" required></label>
+  <button type="submit">Grant</button>
+</form>
+<h2>Current grants</h2>
+{{if .Users}}
+<ul>
+{{range .Users}}
+  <li>{{.Username}}{{if .DisplayName}} ({{.DisplayName}}){{end}}
+    <form method="post" action="/admin/books/{{$.Book.Slug}}/grants/{{.ID}}/remove" class="inline">
+      <input type="hidden" name="_csrf" value="{{$.CSRFValue}}">
+      <button type="submit" class="danger">remove</button>
+    </form>
+  </li>
+{{end}}
+</ul>
+{{else}}<p>No grants.</p>{{end}}
+{{template "page_footer" .}}

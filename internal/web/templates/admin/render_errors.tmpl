@@ -1,0 +1,19 @@
+{{template "page_header" .}}
+<h1>Render errors</h1>
+<p><a href="/admin">← admin</a></p>
+{{if .Errors}}
+<table>
+  <thead><tr><th>When</th><th>Book</th><th>Chapter</th><th>Message</th></tr></thead>
+  <tbody>
+  {{range .Errors}}
+    <tr>
+      <td>{{.OccurredAt.Format "2006-01-02 15:04:05"}}</td>
+      <td><code>{{.BookSlug}}</code></td>
+      <td><code>{{.ChapterID}}</code></td>
+      <td>{{.Message}}</td>
+    </tr>
+  {{end}}
+  </tbody>
+</table>
+{{else}}<p>None recently.</p>{{end}}
+{{template "page_footer" .}}

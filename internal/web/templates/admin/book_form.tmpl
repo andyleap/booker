@@ -1,0 +1,36 @@
+{{template "page_header" .}}
+<h1>{{if .IsNew}}New book{{else}}Edit · {{.Book.Slug}}{{end}}</h1>
+<p><a href="/admin/books">← all books</a></p>
+{{if .Error}}<p class="error">{{.Error}}</p>{{end}}
+<form method="post" action="{{if .IsNew}}/admin/books{{else}}/admin/books/{{.Book.Slug}}{{end}}">
+  <input type="hidden" name="_csrf" value="{{.CSRFValue}}">
+  <label>Slug<br>
+    <input name="slug" value="{{.Book.Slug}}" pattern="[a-z0-9-]{1,64}" {{if not .IsNew}}readonly{{end}} required>
+  </label>
+  <label>Visibility<br>
+    <select name="visibility">
+      <option value="public" {{if eq .Book.Visibility "public"}}selected{{end}}>public — listed</option>
+      <option value="unlisted" {{if eq .Book.Visibility "unlisted"}}selected{{end}}>unlisted — hidden from listing, anyone with URL</option>
+      <option value="private" {{if eq .Book.Visibility "private"}}selected{{end}}>private — auth + grant required</option>
+    </select>
+  </label>
+  <label>Format<br>
+    <select name="format">
+      <option value="markdown" {{if eq .Book.Format "markdown"}}selected{{end}}>markdown</option>
+    </select>
+  </label>
+  <label>S3 prefix (e.g. <code>books/my-novel/</code>)<br>
+    <input name="s3_prefix" value="{{.Book.S3Prefix}}" required>
+  </label>
+  <label>Cover path (optional, override manifest)<br>
+    <input name="cover_path" value="{{.Book.CoverPath}}">
+  </label>
+  <fieldset>
+    <legend>Manifest overrides (usually populated by sync)</legend>
+    <label>Title<br><input name="title" value="{{.Book.Title}}"></label>
+    <label>Author<br><input name="author" value="{{.Book.Author}}"></label>
+    <label>Description<br><textarea name="description">{{.Book.Description}}</textarea></label>
+  </fieldset>
+  <button type="submit">{{if .IsNew}}Create{{else}}Save{{end}}</button>
+</form>
+{{template "page_footer" .}}
